@@ -1,0 +1,96 @@
+<!--
+姓名：赵俊清 | 学号：24006270205 |
+时间：2026-12-03 | 大模型：Tencent Hunyuan Hy（均衡）
+文件名：下厨房网页元素复现/index.html
+说明：高级网页设计I四级项目，以下厨房首页为题材复现三个典型静态网页元素。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下厨房网页元素复现｜赵俊清 24006270205</title>
+    <link rel="stylesheet" href="css/zjq_style.css">
+</head>
+<body class="zjq_body">
+<header class="zjq_header">
+    <div class="zjq_headerInner">
+        <a class="zjq_logo" href="#" aria-label="下厨房首页"><span>下</span><span>厨</span><span>房</span></a>
+        <form class="zjq_search" action="#" method="get">
+            <label class="zjq_srOnly" for="zjq_searchInput">搜索菜谱、食材</label>
+            <input class="zjq_searchInput" id="zjq_searchInput" type="search" placeholder="搜索菜谱、食材">
+            <button class="zjq_searchBtn" type="submit">搜菜谱</button>
+        </form>
+        <nav class="zjq_nav" aria-label="主导航">
+            <a class="zjq_navLink zjq_active" href="#">首页</a>
+            <a class="zjq_navLink" href="#">菜谱分类</a>
+            <a class="zjq_navLink" href="#">菜单</a>
+            <a class="zjq_navLink" href="#">作品动态</a>
+        </nav>
+        <div class="zjq_login"><a href="#">登录</a><span>·</span><a href="#">注册</a></div>
+    </div>
+</header>
+
+<main class="zjq_main">
+    <section class="zjq_section zjq_recipeSection" aria-labelledby="zjq_recipeTitle">
+        <div class="zjq_sectionHead">
+            <h2 class="zjq_sectionTitle" id="zjq_recipeTitle">最近流行</h2>
+            <a class="zjq_more" href="#">全部</a>
+        </div>
+        <div class="zjq_recipeGrid">
+            <article class="zjq_recipeCard">
+                <a class="zjq_recipeCover" href="#"><img src="img/zjq_recipe_1.jpg" alt="番茄肥牛烩饭"></a>
+                <h3 class="zjq_recipeName"><a href="#">想吃一辈子！番茄肥牛烩饭</a></h3>
+                <p class="zjq_recipeStats"><span>樱菡食记</span><span>755 做过</span></p>
+            </article>
+            <article class="zjq_recipeCard">
+                <a class="zjq_recipeCover" href="#"><img src="img/zjq_recipe_2.jpg" alt="白玉菇炒火腿"></a>
+                <h3 class="zjq_recipeName"><a href="#">白玉菇炒火腿</a></h3>
+                <p class="zjq_recipeStats"><span>薇薇的私藏厨房</span><span>991 做过</span></p>
+            </article>
+            <article class="zjq_recipeCard">
+                <a class="zjq_recipeCover" href="#"><img src="img/zjq_recipe_3.jpg" alt="黄焖鸡"></a>
+                <h3 class="zjq_recipeName"><a href="#">能干掉几碗饭的黄焖鸡</a></h3>
+                <p class="zjq_recipeStats"><span>小李子的春天</span><span>75 做过</span></p>
+            </article>
+            <article class="zjq_recipeCard">
+                <a class="zjq_recipeCover" href="#"><img src="img/zjq_recipe_4.jpg" alt="家庭版酸辣汤"></a>
+                <h3 class="zjq_recipeName"><a href="#">家庭版酸辣汤</a></h3>
+                <p class="zjq_recipeStats"><span>优优颍川守</span><span>134 做过</span></p>
+            </article>
+            <article class="zjq_recipeCard">
+                <a class="zjq_recipeCover" href="#"><img src="img/zjq_recipe_5.jpg" alt="蒜蓉蚝油生菜"></a>
+                <h3 class="zjq_recipeName"><a href="#">蒜蓉蚝油生菜</a></h3>
+                <p class="zjq_recipeStats"><span>随便做做</span><span>199 做过</span></p>
+            </article>
+            <article class="zjq_recipeCard">
+                <a class="zjq_recipeCover" href="#"><img src="img/zjq_recipe_6.jpg" alt="可乐鸡翅"></a>
+                <h3 class="zjq_recipeName"><a href="#">可乐鸡翅</a></h3>
+                <p class="zjq_recipeStats"><span>阿白和猫</span><span>1156 做过</span></p>
+            </article>
+        </div>
+    </section>
+
+    <section class="zjq_section zjq_foodSection" aria-labelledby="zjq_foodTitle">
+        <div class="zjq_sectionHead">
+            <h2 class="zjq_sectionTitle" id="zjq_foodTitle">时令食材</h2>
+            <a class="zjq_more" href="#">全部</a>
+        </div>
+        <ul class="zjq_foodGrid">
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_1.jpg" alt="白菜"><span>白菜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_2.jpg" alt="萝卜"><span>萝卜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_3.jpg" alt="南瓜"><span>南瓜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_4.jpg" alt="虾皮"><span>虾皮</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_5.jpg" alt="牛腩"><span>牛腩</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_6.jpg" alt="菠菜"><span>菠菜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_7.jpg" alt="芹菜"><span>芹菜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_8.jpg" alt="娃娃菜"><span>娃娃菜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_9.jpg" alt="青菜"><span>青菜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_10.jpg" alt="胡萝卜"><span>胡萝卜</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_11.jpg" alt="藕"><span>藕</span></a></li>
+            <li class="zjq_foodItem"><a href="#"><img src="img/zjq_food_12.jpg" alt="香菇"><span>香菇</span></a></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

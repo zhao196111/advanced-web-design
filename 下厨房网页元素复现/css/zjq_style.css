@@ -1,0 +1,170 @@
+/*
+姓名：赵俊清 | 学号：24006270205 |
+时间：2026-12-03 | 大模型：Tencent Hunyuan Hy（均衡）
+文件名：下厨房网页元素复现/css/zjq_style.css
+说明：全局样式 + 三个网页元素布局；使用 Grid/Flex，不使用表格布局与 float。
+*/
+
+/* ---------- 全局 CSS ---------- */
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+    margin: 0;
+    color: #333;
+    background: #fff;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p { margin: 0; }
+button, input { font: inherit; }
+.zjq_srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* ---------- 元素一：顶部导航与搜索 ---------- */
+.zjq_header { border-bottom: 1px solid #eee; background: #fff; }
+.zjq_headerInner {
+    width: min(960px, calc(100% - 40px));
+    height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+.zjq_logo {
+    display: flex;
+    flex: 0 0 auto;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 1;
+}
+.zjq_logo span:nth-child(1) { color: #e84c1b; }
+.zjq_logo span:nth-child(2) { color: #f39b2e; }
+.zjq_logo span:nth-child(3) { color: #f6c34a; }
+.zjq_search {
+    display: flex;
+    width: 390px;
+    height: 40px;
+    border: 2px solid #e84c1b;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.zjq_searchInput {
+    min-width: 0;
+    flex: 1;
+    padding: 0 12px;
+    border: 0;
+    outline: 0;
+    color: #333;
+}
+.zjq_searchInput::placeholder { color: #aaa; }
+.zjq_searchBtn {
+    width: 86px;
+    border: 0;
+    color: #fff;
+    background: #e84c1b;
+    cursor: pointer;
+}
+.zjq_searchBtn:hover { background: #d94316; }
+.zjq_nav { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+.zjq_navLink { color: #666; }
+.zjq_navLink:hover, .zjq_active { color: #e84c1b; }
+.zjq_login { margin-left: auto; color: #666; white-space: nowrap; }
+.zjq_login span { margin: 0 6px; color: #bbb; }
+.zjq_login a:hover { color: #e84c1b; }
+
+/* ---------- 元素二：菜谱卡片列表 ---------- */
+.zjq_main { width: min(960px, calc(100% - 40px)); margin: 36px auto 64px; }
+.zjq_section + .zjq_section { margin-top: 48px; }
+.zjq_sectionHead {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.zjq_sectionTitle { color: #555; font-size: 20px; font-weight: 600; }
+.zjq_more { color: #999; font-size: 13px; }
+.zjq_more:hover { color: #e84c1b; }
+.zjq_recipeGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 20px;
+}
+.zjq_recipeCard {
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #eee;
+    background: #fff;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+.zjq_recipeCard:hover { box-shadow: 0 6px 18px rgb(0 0 0 / 8%); transform: translateY(-2px); }
+.zjq_recipeCover { display: block; overflow: hidden; background: #f5f5f5; }
+.zjq_recipeCover img { width: 100%; aspect-ratio: 235 / 138; object-fit: cover; }
+.zjq_recipeName {
+    margin: 10px 2px 6px;
+    overflow: hidden;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.zjq_recipeName a:hover { color: #e84c1b; }
+.zjq_recipeStats {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px 4px;
+    color: #999;
+    font-size: 12px;
+}
+.zjq_recipeStats span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 元素三：时令食材列表 ---------- */
+.zjq_foodSection { padding: 22px 24px 26px; background: #f7f7f7; }
+.zjq_foodSection .zjq_sectionHead { margin-bottom: 20px; }
+.zjq_foodGrid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px 12px;
+}
+.zjq_foodItem { text-align: center; }
+.zjq_foodItem a { display: grid; justify-items: center; gap: 8px; }
+.zjq_foodItem img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+}
+.zjq_foodItem span { color: #666; font-size: 13px; }
+.zjq_foodItem a:hover span { color: #e84c1b; }
+
+/* ---------- 响应式：多视口测试 ---------- */
+@media (max-width: 900px) {
+    .zjq_headerInner { flex-wrap: wrap; height: auto; padding: 16px 0; gap: 14px 20px; }
+    .zjq_search { order: 3; width: 100%; }
+    .zjq_nav { order: 4; width: 100%; overflow-x: auto; }
+    .zjq_login { margin-left: auto; }
+    .zjq_recipeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .zjq_foodGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .zjq_headerInner, .zjq_main { width: calc(100% - 28px); }
+    .zjq_logo { font-size: 30px; }
+    .zjq_nav { gap: 18px; }
+    .zjq_recipeGrid { grid-template-columns: 1fr; }
+    .zjq_foodSection { padding: 18px 12px 22px; }
+    .zjq_foodGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; }
+}
