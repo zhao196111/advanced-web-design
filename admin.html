@@ -1,0 +1,39 @@
+<!--
+姓名：赵俊清 | 学号：24006270205 |
+时间：2026-12-10 | 大模型：Tencent Hunyuan Hy（均衡）
+文件名：admin.html
+说明：三级项目源代码；命名使用 zjq_ 前缀，不使用 CDN、框架或 jQuery。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理｜赵俊清 24006270205</title>
+    <link rel="stylesheet" href="css/zhaojunqing.css">
+    
+</head>
+<body>
+<div class="zjq_app">
+    <div id="zjq_headerSlot"></div>
+    <main class="zjq_main">
+
+        <div class="zjq_adminBar"><h1 class="zjq_pageTitle" style="margin:0">后台管理 / 仪表盘</h1><span class="zjq_badge" id="zjq_adminUser">管理员</span></div>
+        <div class="zjq_chartCard"><h3 class="zjq_sectionTitle" style="font-size:16px;margin-bottom:8px">各分类菜谱数量（统计接口驱动）</h3><canvas id="zjq_adminChart"></canvas></div>
+        <div class="zjq_adminTabs" id="zjq_adminTabs"></div>
+        <div class="zjq_btnRow"><input class="zjq_input" id="zjq_adminSearch" style="flex:1;min-width:140px" placeholder="搜索当前实体"><button class="zjq_btn" type="button" id="zjq_adminAdd">新增</button></div>
+        <div class="zjq_statusLine" id="zjq_adminStatus">正在读取后台接口…</div>
+        <div class="zjq_tableWrap" style="margin-top:10px"><table class="zjq_table"><thead id="zjq_adminHead"></thead><tbody id="zjq_adminBody"></tbody></table></div>
+        <div class="zjq_btnRow" style="margin-top:12px"><button class="zjq_btn zjq_gray" type="button" id="zjq_adminPrev">上一页</button><button class="zjq_btn zjq_gray" type="button" id="zjq_adminNext">下一页</button></div>
+        <div class="zjq_modalMask zjq_hidden" id="zjq_adminModal"><div class="zjq_modal"><h3 id="zjq_modalTitle">编辑记录</h3><div id="zjq_modalFields"></div><div class="zjq_btnRow"><button class="zjq_btn" type="button" id="zjq_modalSave">保存</button><button class="zjq_btn zjq_gray" type="button" id="zjq_modalCancel">取消</button></div></div></div>
+
+    </main>
+    <div id="zjq_footerSlot"></div>
+    <div id="zjq_toast" class="zjq_toast" role="status"></div>
+    <button type="button" id="zjq_backTop" class="zjq_backTop" aria-label="回到顶部">↑</button>
+</div>
+<script src="js/zjq_api.js"></script>
+<script src="js/zjq_common.js"></script>
+<script src="js/zjq_admin.js"></script>
+</body>
+</html>
