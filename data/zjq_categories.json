@@ -1,0 +1,68 @@
+{
+  "_zjq_meta": {
+    "姓名": "赵俊清",
+    "学号": "24006270205",
+    "时间": "2026-12-10",
+    "大模型": "Tencent Hunyuan Hy（均衡）",
+    "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+  },
+  "zjq_table": "zjq_categories",
+  "zjq_rows": [
+    {
+      "zjq_id": 1,
+      "zjq_name": "家常菜",
+      "zjq_icon": "🍲",
+      "zjq_desc": "一日三餐最常见的下饭味道",
+      "zjq_sort": 1
+    },
+    {
+      "zjq_id": 2,
+      "zjq_name": "早餐",
+      "zjq_icon": "🍞",
+      "zjq_desc": "十分钟搞定的元气早餐",
+      "zjq_sort": 2
+    },
+    {
+      "zjq_id": 3,
+      "zjq_name": "烘焙",
+      "zjq_icon": "🥐",
+      "zjq_desc": "面包、吐司与甜点",
+      "zjq_sort": 3
+    },
+    {
+      "zjq_id": 4,
+      "zjq_name": "汤羹",
+      "zjq_icon": "🥣",
+      "zjq_desc": "暖胃汤品与炖菜",
+      "zjq_sort": 4
+    },
+    {
+      "zjq_id": 5,
+      "zjq_name": "快手菜",
+      "zjq_icon": "⏱️",
+      "zjq_desc": "下班也能快速完成",
+      "zjq_sort": 5
+    },
+    {
+      "zjq_id": 6,
+      "zjq_name": "素菜",
+      "zjq_icon": "🥬",
+      "zjq_desc": "清爽蔬菜与豆制品",
+      "zjq_sort": 6
+    },
+    {
+      "zjq_id": 7,
+      "zjq_name": "肉类",
+      "zjq_icon": "🍗",
+      "zjq_desc": "鸡翅、牛腩与排骨",
+      "zjq_sort": 7
+    },
+    {
+      "zjq_id": 8,
+      "zjq_name": "面食",
+      "zjq_icon": "🍜",
+      "zjq_desc": "面条、馄饨与主食谱",
+      "zjq_sort": 8
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# 姓名：赵俊清 | 学号：24006270205 |
+# 时间：2026-12-10 | 大模型：Tencent Hunyuan Hy（均衡）
+# 文件名：.gitignore
+# 说明：三级项目源代码；命名使用 zjq_ 前缀，不使用 CDN、框架或 jQuery。
+
+node_modules/
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

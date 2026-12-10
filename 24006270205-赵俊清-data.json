@@ -1,0 +1,671 @@
+{
+  "_zjq_meta": {
+    "姓名": "赵俊清",
+    "学号": "24006270205",
+    "时间": "2026-12-10",
+    "大模型": "Tencent Hunyuan Hy（均衡）",
+    "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+  },
+  "zjq_tables": {
+    "zjq_recipes.json": {
+      "_zjq_meta": {
+        "姓名": "赵俊清",
+        "学号": "24006270205",
+        "时间": "2026-12-10",
+        "大模型": "Tencent Hunyuan Hy（均衡）",
+        "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+      },
+      "zjq_table": "zjq_recipes",
+      "zjq_rows": [
+        {
+          "zjq_id": 1,
+          "zjq_title": "肉松火腿香葱吐司（面包机）",
+          "zjq_categoryId": 3,
+          "zjq_category": "烘焙",
+          "zjq_cover": "images/zjq_recipe_1.jpg",
+          "zjq_author": "相知相守下厨房",
+          "zjq_done": 13,
+          "zjq_time": 15,
+          "zjq_difficulty": "适中",
+          "zjq_intro": "面包机一键完成，咸香松软，切片后适合做早餐。",
+          "zjq_tags": [
+            "下厨房",
+            "烘焙",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 2,
+          "zjq_title": "简单又快手的爱文比利时松饼",
+          "zjq_categoryId": 3,
+          "zjq_category": "烘焙",
+          "zjq_cover": "images/zjq_recipe_2.jpg",
+          "zjq_author": "猪油小妹",
+          "zjq_done": 10,
+          "zjq_time": 20,
+          "zjq_difficulty": "进阶",
+          "zjq_intro": "无需复杂打发，外脆内软，搭配蜂蜜或水果。",
+          "zjq_tags": [
+            "下厨房",
+            "烘焙",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 3,
+          "zjq_title": "消灭面包边的绝招！蛋奶吐司",
+          "zjq_categoryId": 2,
+          "zjq_category": "早餐",
+          "zjq_cover": "images/zjq_recipe_3.jpg",
+          "zjq_author": "下厨房厨友",
+          "zjq_done": 805,
+          "zjq_time": 25,
+          "zjq_difficulty": "简单",
+          "zjq_intro": "把剩余面包边变成金黄蛋奶吐司，减少浪费。",
+          "zjq_tags": [
+            "下厨房",
+            "早餐",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 4,
+          "zjq_title": "馄饨（自己做薄如蝉翼的馄饨皮）",
+          "zjq_categoryId": 8,
+          "zjq_category": "面食",
+          "zjq_cover": "images/zjq_recipe_4.jpg",
+          "zjq_author": "尚雯Sunny",
+          "zjq_done": 4,
+          "zjq_time": 30,
+          "zjq_difficulty": "适中",
+          "zjq_intro": "从擀皮到包馅，记录薄而不破的关键手法。",
+          "zjq_tags": [
+            "下厨房",
+            "面食",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 5,
+          "zjq_title": "早餐店爽口的凉拌圆白菜丝",
+          "zjq_categoryId": 6,
+          "zjq_category": "素菜",
+          "zjq_cover": "images/zjq_recipe_5.jpg",
+          "zjq_author": "爱心大厨印印妈",
+          "zjq_done": 2,
+          "zjq_time": 10,
+          "zjq_difficulty": "进阶",
+          "zjq_intro": "圆白菜切细丝，快速焯水后拌成爽口小菜。",
+          "zjq_tags": [
+            "下厨房",
+            "素菜",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 6,
+          "zjq_title": "家庭版～鱼香肉丝",
+          "zjq_categoryId": 1,
+          "zjq_category": "家常菜",
+          "zjq_cover": "images/zjq_recipe_6.jpg",
+          "zjq_author": "十一妈妈爱下厨",
+          "zjq_done": 101,
+          "zjq_time": 15,
+          "zjq_difficulty": "简单",
+          "zjq_intro": "用常见调料复刻鱼香汁，咸甜酸辣均衡。",
+          "zjq_tags": [
+            "下厨房",
+            "家常菜",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 7,
+          "zjq_title": "电饭锅卤鸡腿，无油无水",
+          "zjq_categoryId": 7,
+          "zjq_category": "肉类",
+          "zjq_cover": "images/zjq_recipe_1.jpg",
+          "zjq_author": "刘小PPP",
+          "zjq_done": 1,
+          "zjq_time": 20,
+          "zjq_difficulty": "适中",
+          "zjq_intro": "电饭锅一键卤制，鸡腿入味且操作省心。",
+          "zjq_tags": [
+            "下厨房",
+            "肉类",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 8,
+          "zjq_title": "脆皮豆腐",
+          "zjq_categoryId": 6,
+          "zjq_category": "素菜",
+          "zjq_cover": "images/zjq_recipe_2.jpg",
+          "zjq_author": "RuMei美食记",
+          "zjq_done": 2309,
+          "zjq_time": 25,
+          "zjq_difficulty": "进阶",
+          "zjq_intro": "外壳酥脆、内里嫩滑，关键在控水与火候。",
+          "zjq_tags": [
+            "下厨房",
+            "素菜",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 9,
+          "zjq_title": "拿肉都不换的手撕包菜",
+          "zjq_categoryId": 5,
+          "zjq_category": "快手菜",
+          "zjq_cover": "images/zjq_recipe_3.jpg",
+          "zjq_author": "阿欣的小食光",
+          "zjq_done": 751,
+          "zjq_time": 30,
+          "zjq_difficulty": "简单",
+          "zjq_intro": "大火快炒，手撕包菜保持脆嫩和锅气。",
+          "zjq_tags": [
+            "下厨房",
+            "快手菜",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 10,
+          "zjq_title": "万能酱，酱香饼的酱！不辣",
+          "zjq_categoryId": 1,
+          "zjq_category": "家常菜",
+          "zjq_cover": "images/zjq_recipe_4.jpg",
+          "zjq_author": "果味果冻琴",
+          "zjq_done": 20,
+          "zjq_time": 10,
+          "zjq_difficulty": "适中",
+          "zjq_intro": "一勺可拌面、抹饼、蘸菜，适合家庭常备。",
+          "zjq_tags": [
+            "下厨房",
+            "家常菜",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 11,
+          "zjq_title": "好吃到哭的香蕉烤吐司",
+          "zjq_categoryId": 2,
+          "zjq_category": "早餐",
+          "zjq_cover": "images/zjq_recipe_5.jpg",
+          "zjq_author": "青春妹-",
+          "zjq_done": 974,
+          "zjq_time": 15,
+          "zjq_difficulty": "进阶",
+          "zjq_intro": "香蕉与吐司一起烤，香甜酥脆，零失败。",
+          "zjq_tags": [
+            "下厨房",
+            "早餐",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        },
+        {
+          "zjq_id": 12,
+          "zjq_title": "鲜香味美！巨好喝的山药排骨汤",
+          "zjq_categoryId": 4,
+          "zjq_category": "汤羹",
+          "zjq_cover": "images/zjq_recipe_6.jpg",
+          "zjq_author": "婧妞美食",
+          "zjq_done": 69,
+          "zjq_time": 20,
+          "zjq_difficulty": "简单",
+          "zjq_intro": "排骨焯水后慢炖，山药后放保持绵软。",
+          "zjq_tags": [
+            "下厨房",
+            "汤羹",
+            "家常"
+          ],
+          "zjq_ingredients": [
+            "主料 200 克",
+            "辅料 50 克",
+            "生抽 1 勺",
+            "食盐 少许",
+            "食用油 适量"
+          ],
+          "zjq_steps": [
+            "准备全部食材，清洗并切配，提前把调味料称量好。",
+            "热锅凉油，先处理主料，保持中火煎炒至表面变色。",
+            "加入辅料与调味料，翻炒均匀后沿锅边少量加水。",
+            "收汁后尝味调整，关火装盘，按个人口味撒葱花。"
+          ]
+        }
+      ]
+    },
+    "zjq_categories.json": {
+      "_zjq_meta": {
+        "姓名": "赵俊清",
+        "学号": "24006270205",
+        "时间": "2026-12-10",
+        "大模型": "Tencent Hunyuan Hy（均衡）",
+        "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+      },
+      "zjq_table": "zjq_categories",
+      "zjq_rows": [
+        {
+          "zjq_id": 1,
+          "zjq_name": "家常菜",
+          "zjq_icon": "🍲",
+          "zjq_desc": "一日三餐最常见的下饭味道",
+          "zjq_sort": 1
+        },
+        {
+          "zjq_id": 2,
+          "zjq_name": "早餐",
+          "zjq_icon": "🍞",
+          "zjq_desc": "十分钟搞定的元气早餐",
+          "zjq_sort": 2
+        },
+        {
+          "zjq_id": 3,
+          "zjq_name": "烘焙",
+          "zjq_icon": "🥐",
+          "zjq_desc": "面包、吐司与甜点",
+          "zjq_sort": 3
+        },
+        {
+          "zjq_id": 4,
+          "zjq_name": "汤羹",
+          "zjq_icon": "🥣",
+          "zjq_desc": "暖胃汤品与炖菜",
+          "zjq_sort": 4
+        },
+        {
+          "zjq_id": 5,
+          "zjq_name": "快手菜",
+          "zjq_icon": "⏱️",
+          "zjq_desc": "下班也能快速完成",
+          "zjq_sort": 5
+        },
+        {
+          "zjq_id": 6,
+          "zjq_name": "素菜",
+          "zjq_icon": "🥬",
+          "zjq_desc": "清爽蔬菜与豆制品",
+          "zjq_sort": 6
+        },
+        {
+          "zjq_id": 7,
+          "zjq_name": "肉类",
+          "zjq_icon": "🍗",
+          "zjq_desc": "鸡翅、牛腩与排骨",
+          "zjq_sort": 7
+        },
+        {
+          "zjq_id": 8,
+          "zjq_name": "面食",
+          "zjq_icon": "🍜",
+          "zjq_desc": "面条、馄饨与主食谱",
+          "zjq_sort": 8
+        }
+      ]
+    },
+    "zjq_users.json": {
+      "_zjq_meta": {
+        "姓名": "赵俊清",
+        "学号": "24006270205",
+        "时间": "2026-12-10",
+        "大模型": "Tencent Hunyuan Hy（均衡）",
+        "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+      },
+      "zjq_table": "zjq_users",
+      "zjq_rows": [
+        {
+          "zjq_id": 1,
+          "zjq_username": "admin",
+          "zjq_nickname": "后台管理员",
+          "zjq_email": "admin@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "admin",
+          "zjq_avatar": "A"
+        },
+        {
+          "zjq_id": 2,
+          "zjq_username": "zhaojunqing",
+          "zjq_nickname": "赵俊清",
+          "zjq_email": "zjq@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "user",
+          "zjq_avatar": "赵"
+        },
+        {
+          "zjq_id": 3,
+          "zjq_username": "xiangshou",
+          "zjq_nickname": "相知相守下厨房",
+          "zjq_email": "user3@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "user",
+          "zjq_avatar": "相"
+        },
+        {
+          "zjq_id": 4,
+          "zjq_username": "xiaomei",
+          "zjq_nickname": "猪油小妹",
+          "zjq_email": "user4@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "user",
+          "zjq_avatar": "妹"
+        },
+        {
+          "zjq_id": 5,
+          "zjq_username": "sunny",
+          "zjq_nickname": "尚雯Sunny",
+          "zjq_email": "user5@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "user",
+          "zjq_avatar": "S"
+        },
+        {
+          "zjq_id": 6,
+          "zjq_username": "yinyin",
+          "zjq_nickname": "爱心大厨印印妈",
+          "zjq_email": "user6@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "user",
+          "zjq_avatar": "印"
+        },
+        {
+          "zjq_id": 7,
+          "zjq_username": "amei",
+          "zjq_nickname": "阿欣的小食光",
+          "zjq_email": "user7@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "user",
+          "zjq_avatar": "欣"
+        },
+        {
+          "zjq_id": 8,
+          "zjq_username": "jieniu",
+          "zjq_nickname": "婧妞美食",
+          "zjq_email": "user8@xiachufang.local",
+          "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+          "zjq_role": "user",
+          "zjq_avatar": "婧"
+        }
+      ]
+    },
+    "zjq_ingredients.json": {
+      "_zjq_meta": {
+        "姓名": "赵俊清",
+        "学号": "24006270205",
+        "时间": "2026-12-10",
+        "大模型": "Tencent Hunyuan Hy（均衡）",
+        "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+      },
+      "zjq_table": "zjq_ingredients",
+      "zjq_rows": [
+        {
+          "zjq_id": 1,
+          "zjq_name": "白菜",
+          "zjq_img": "images/zjq_food_1.jpg",
+          "zjq_season": "冬"
+        },
+        {
+          "zjq_id": 2,
+          "zjq_name": "萝卜",
+          "zjq_img": "images/zjq_food_2.jpg",
+          "zjq_season": "冬"
+        },
+        {
+          "zjq_id": 3,
+          "zjq_name": "南瓜",
+          "zjq_img": "images/zjq_food_3.jpg",
+          "zjq_season": "秋"
+        },
+        {
+          "zjq_id": 4,
+          "zjq_name": "虾皮",
+          "zjq_img": "images/zjq_food_4.jpg",
+          "zjq_season": "四季"
+        },
+        {
+          "zjq_id": 5,
+          "zjq_name": "牛腩",
+          "zjq_img": "images/zjq_food_5.jpg",
+          "zjq_season": "冬"
+        },
+        {
+          "zjq_id": 6,
+          "zjq_name": "菠菜",
+          "zjq_img": "images/zjq_food_6.jpg",
+          "zjq_season": "春"
+        },
+        {
+          "zjq_id": 7,
+          "zjq_name": "芹菜",
+          "zjq_img": "images/zjq_food_7.jpg",
+          "zjq_season": "春"
+        },
+        {
+          "zjq_id": 8,
+          "zjq_name": "娃娃菜",
+          "zjq_img": "images/zjq_food_8.jpg",
+          "zjq_season": "冬"
+        },
+        {
+          "zjq_id": 9,
+          "zjq_name": "青菜",
+          "zjq_img": "images/zjq_food_9.jpg",
+          "zjq_season": "四季"
+        },
+        {
+          "zjq_id": 10,
+          "zjq_name": "胡萝卜",
+          "zjq_img": "images/zjq_food_10.jpg",
+          "zjq_season": "秋"
+        },
+        {
+          "zjq_id": 11,
+          "zjq_name": "藕",
+          "zjq_img": "images/zjq_food_11.jpg",
+          "zjq_season": "秋"
+        },
+        {
+          "zjq_id": 12,
+          "zjq_name": "香菇",
+          "zjq_img": "images/zjq_food_12.jpg",
+          "zjq_season": "四季"
+        }
+      ]
+    },
+    "zjq_faq.json": {
+      "_zjq_meta": {
+        "姓名": "赵俊清",
+        "学号": "24006270205",
+        "时间": "2026-12-10",
+        "大模型": "Tencent Hunyuan Hy（均衡）",
+        "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+      },
+      "zjq_table": "zjq_faq",
+      "zjq_rows": [
+        {
+          "zjq_id": 1,
+          "zjq_q": "可乐鸡翅怎么做",
+          "zjq_a": "鸡翅划刀焯水，煎至两面金黄，加入可乐、生抽、姜片，中小火焖 15 分钟，最后大火收汁。"
+        },
+        {
+          "zjq_id": 2,
+          "zjq_q": "早餐做什么快",
+          "zjq_a": "推荐蛋奶吐司、香蕉烤吐司或比利时松饼，10—20 分钟可完成，食材常见。"
+        },
+        {
+          "zjq_id": 3,
+          "zjq_q": "白菜怎么做好吃",
+          "zjq_a": "白菜适合醋溜、炖豆腐或做汤；大火快炒能保持脆嫩，盐最后放减少出水。"
+        },
+        {
+          "zjq_id": 4,
+          "zjq_q": "山药排骨汤注意什么",
+          "zjq_a": "排骨先焯水去浮沫，炖煮 40 分钟后再放山药，避免山药煮散。"
+        },
+        {
+          "zjq_id": 5,
+          "zjq_q": "脆皮豆腐的关键",
+          "zjq_a": "豆腐先吸干水分，裹薄淀粉，中火煎到两面定型再调酱汁，外皮更脆。"
+        },
+        {
+          "zjq_id": 6,
+          "zjq_q": "面包边怎么利用",
+          "zjq_a": "面包边可以蘸蛋奶液后烘烤，做成蛋奶吐司条，避免浪费。"
+        },
+        {
+          "zjq_id": 7,
+          "zjq_q": "时令食材有哪些",
+          "zjq_a": "首页时令食材区包含白菜、萝卜、南瓜、虾皮、牛腩、菠菜、藕、香菇等。"
+        },
+        {
+          "zjq_id": 8,
+          "zjq_q": "网站用了什么技术",
+          "zjq_a": "原生 HTML5、CSS3、ES6+ JavaScript、fetch、localStorage、Canvas、本地 SVG 图标与 JSON 数据。"
+        }
+      ]
+    }
+  }
+}
