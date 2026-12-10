@@ -1,23 +1,92 @@
-REM å§“åï¼šèµµä¿Šæ¸… | å­¦å·ï¼š24006270205 |
-REM æ—¶é—´ï¼š2026-12-10 | å¤§æ¨¡åž‹ï¼šTencent Hunyuan Hyï¼ˆå‡è¡¡ï¼‰
-REM æ–‡ä»¶åï¼šstart.bat
-REM è¯´æ˜Žï¼šä¸‰çº§é¡¹ç›®æºä»£ç ï¼›å‘½åä½¿ç”¨ zjq_ å‰ç¼€ï¼Œä¸ä½¿ç”¨ CDNã€æ¡†æž¶æˆ– jQueryã€‚
-
 @echo off
-chcp 65001
-title ä¸‹åŽ¨æˆ¿ä¸‰çº§é¡¹ç›®æœ¬åœ°æœåŠ¡ 8205
-cd /d %~dp0
+REM ÐÕÃû£ºÕÔ¿¡Çå | Ñ§ºÅ£º24006270205 |
+REM Ê±¼ä£º2026-12-10 | ´óÄ£ÐÍ£ºTencent Hunyuan Hy£¨¾ùºâ£©
+REM ÎÄ¼þÃû£ºstart.bat
+REM ËµÃ÷£ºÈý¼¶ÏîÄ¿Ò»¼üÆô¶¯Æ÷£¨Óë¡¸Ò»¼üÆô¶¯.bat¡¹¹¦ÄÜÏàÍ¬£¬±£Áô¾ÉÏ°¹ßÈë¿Ú£©¡£
+REM       Æô¶¯ºó¶Ë -> µÈ´ý¾ÍÐ÷ -> ×Ô¶¯´ò¿ªä¯ÀÀÆ÷Ê×Ò³¡£
+REM       ¿ÉÑ¡»·¾³±äÁ¿£ºZJQ_PORT£¨¶Ë¿Ú£¬Ä¬ÈÏ 8205£©¡¢ZJQ_NO_BROWSER=1¡¢ZJQ_NO_PAUSE=1¡£
+
+chcp 936 >nul
+setlocal
+title ÏÂ³ø·¿Èý¼¶ÏîÄ¿ - Ò»¼üÆô¶¯£¨Ç°ºó¶Ë£©
+cd /d "%~dp0"
+
+if "%ZJQ_PORT%"=="" set "ZJQ_PORT=8205"
+
+echo.
+echo  ==========================================================
+echo    ÏÂ³ø·¿ÒÆ¶¯¶ËÄ£·ÂÍøÕ¾ ¡¤ Èý¼¶ÏîÄ¿ ¡¤ Ò»¼üÆô¶¯
+echo    ÐÕÃû£ºÕÔ¿¡Çå    Ñ§ºÅ£º24006270205
+echo  ==========================================================
+echo.
+
+REM ¶Ë¿ÚÒÑÓÐ·þÎñÊ±Ö±½Ó´ò¿ªÍøÒ³£¬±ÜÃâÖØ¸´Æô¶¯±¨´í
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; try { $zjq_r = Invoke-WebRequest -Uri 'http://127.0.0.1:%ZJQ_PORT%/index.html' -UseBasicParsing -TimeoutSec 1; if ($zjq_r.StatusCode -eq 200) { 'ALREADY_RUNNING' } } catch { 'NOT_RUNNING' }" | findstr /C:"ALREADY_RUNNING" >nul
+if %errorlevel%==0 goto ZJQ_ALREADY
+
+where node >nul 2>nul
+if %errorlevel%==0 goto ZJQ_NODE
 where python >nul 2>nul
-if %errorlevel%==0 (
-    echo æ­£åœ¨å¯åŠ¨ http://127.0.0.1:8205/index.html
-    python -m http.server 8205
-) else (
-    where py >nul 2>nul
-    if %errorlevel%==0 (
-        echo æ­£åœ¨å¯åŠ¨ http://127.0.0.1:8205/index.html
-        py -3 -m http.server 8205
-    ) else (
-        echo æœªæ‰¾åˆ° Pythonï¼Œè¯·æ”¹ç”¨ VS Code Live Server æ‰“å¼€ index.html
-    )
-)
+if %errorlevel%==0 goto ZJQ_PYTHON
+where py >nul 2>nul
+if %errorlevel%==0 goto ZJQ_PY
+echo  [´íÎó] Î´ÕÒµ½ Node.js »ò Python£¬ÇëÏÈ°²×°ÆäÖÐÒ»¸öÔÙÔËÐÐ¡£
+echo  Node.js ¹ÙÍø£ºhttps://nodejs.org/
 pause
+exit /b 1
+
+:ZJQ_NODE
+echo  [1/3] Æô¶¯ºó¶Ë£ºNode Ô­Éú·þÎñ zjq_server.js£¨¶Ë¿Ú %ZJQ_PORT%£©
+start "ÏÂ³ø·¿ ¡¤ ºó¶Ë·þÎñ %ZJQ_PORT%" cmd /k "chcp 65001 >nul && node zjq_server.js"
+goto ZJQ_WAIT
+
+:ZJQ_PYTHON
+echo  [1/3] Æô¶¯ºó¶Ë£ºPython ¾²Ì¬·þÎñ£¨½µ¼¶Ä£Ê½£¬ÎÞ /api ½Ó¿Ú£©
+start "ÏÂ³ø·¿ ¡¤ ºó¶Ë·þÎñ %ZJQ_PORT%" cmd /k "chcp 65001 >nul && python -m http.server %ZJQ_PORT%"
+goto ZJQ_WAIT
+
+:ZJQ_PY
+echo  [1/3] Æô¶¯ºó¶Ë£ºPython ¾²Ì¬·þÎñ£¨½µ¼¶Ä£Ê½£¬ÎÞ /api ½Ó¿Ú£©
+start "ÏÂ³ø·¿ ¡¤ ºó¶Ë·þÎñ %ZJQ_PORT%" cmd /k "chcp 65001 >nul && py -3 -m http.server %ZJQ_PORT%"
+goto ZJQ_WAIT
+
+:ZJQ_WAIT
+echo  [2/3] µÈ´ýºó¶Ë·þÎñ¾ÍÐ÷£¨×î¶à 20 Ãë£©...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; $zjq_ok = 0; for ($zjq_i = 0; $zjq_i -lt 40; $zjq_i++) { try { $zjq_r = Invoke-WebRequest -Uri 'http://127.0.0.1:%ZJQ_PORT%/index.html' -UseBasicParsing -TimeoutSec 2; if ($zjq_r.StatusCode -eq 200) { $zjq_ok = 1; break } } catch {}; Start-Sleep -Milliseconds 500 }; if ($zjq_ok -eq 1) { 'SERVICE_READY' } else { 'SERVICE_TIMEOUT' }" | findstr /C:"SERVICE_READY" >nul
+if %errorlevel%==0 goto ZJQ_OPEN
+echo  [´íÎó] ºó¶Ë·þÎñÎ´ÔÚ 20 ÃëÄÚ¾ÍÐ÷£¬Çë²é¿´µ¯³öµÄºó¶Ë´°¿ÚÈÕÖ¾¡£
+pause
+exit /b 1
+
+:ZJQ_ALREADY
+echo  [ÌáÊ¾] ¼ì²âµ½¶Ë¿Ú %ZJQ_PORT% ÒÑÓÐ·þÎñÔÚÔËÐÐ£¬Ö±½Ó´ò¿ªÍøÒ³¡£
+goto ZJQ_OPEN
+
+:ZJQ_OPEN
+if "%ZJQ_NO_BROWSER%"=="1" goto ZJQ_SKIP_OPEN
+echo  [3/3] ÕýÔÚ×Ô¶¯´ò¿ªÄ¬ÈÏä¯ÀÀÆ÷Ê×Ò³ ...
+start "" "http://127.0.0.1:%ZJQ_PORT%/index.html"
+goto ZJQ_DONE
+
+:ZJQ_SKIP_OPEN
+echo  [3/3] ÒÑÉèÖÃ ZJQ_NO_BROWSER=1£¬Ìø¹ý×Ô¶¯´ò¿ªä¯ÀÀÆ÷¡£
+goto ZJQ_DONE
+
+:ZJQ_DONE
+echo.
+echo  ==========================================================
+echo   Æô¶¯Íê³É
+echo   Ç°¶ËÊ×Ò³    £ºhttp://127.0.0.1:%ZJQ_PORT%/index.html
+echo   ºó¶Ë½¡¿µ¼ì²é£ºhttp://127.0.0.1:%ZJQ_PORT%/api/health
+echo   ½Ó¿ÚÁÐ±í    £ºhttp://127.0.0.1:%ZJQ_PORT%/api
+echo   ÑÝÊ¾ÕËºÅ    £ºadmin / 123456
+echo.
+echo   ºó¶ËÔËÐÐÔÚµ¯³öµÄ¡¸ÏÂ³ø·¿ ¡¤ ºó¶Ë·þÎñ¡¹´°¿ÚÖÐ£¬
+echo   ¹Ø±Õ¸Ã´°¿Ú»òÔÚÆäÖÐ°´ Ctrl+C ¼´¿ÉÍ£Ö¹·þÎñ¡£
+echo   Ò²¿ÉÒÔË«»÷¡¸Í£Ö¹·þÎñ.bat¡¹Ò»¼üÍ£Ö¹¡£
+echo  ==========================================================
+echo.
+if "%ZJQ_NO_PAUSE%"=="1" exit /b 0
+echo  °´ÈÎÒâ¼ü¹Ø±Õ±¾ÌáÊ¾´°¿Ú£¨ºó¶Ë·þÎñ»á¼ÌÐøÔËÐÐ£©¡£
+pause >nul
+exit /b 0
