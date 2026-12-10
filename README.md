@@ -41,10 +41,14 @@
 - 首页与各练习页共用一套视觉规范：米色纸底、墨黑正文、朱红强调，栅格以细线分隔。
 - practice 目录下的十张练习页共用 `css/theme.css`，单个页面只负责自己的版式。
 
-## 在线地址
+## 在线地址与代码提交
 
 - 线上：https://junqing-webdesign-2026.netlify.app
-- 仓库：https://github.com/zhao196111/advanced-web-design
+- GitHub 仓库（课堂实践作品集，主提交平台）：https://github.com/zhao196111/advanced-web-design
+- Gitee 同步分支（课堂实践作品集）：https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/web-24006270205-zhao-junqing
+- Gitee 三级大作业源码分支：https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/l3-24006270205-zhao-junqing
+
+> 说明：Gitee 为全班共享仓库，两个项目都只推个人独立分支，不覆盖共享的 `main` / `master`。三级大作业源代码以 `l3-` 分支为准；GitHub 上的是历次课堂实践作品集。
 
 ## 指导教师
 
