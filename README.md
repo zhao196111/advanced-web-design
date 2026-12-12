@@ -95,11 +95,21 @@ xiachufang-mobile-website/
 └── images/（18 张本地菜品图 + 6 个本地 SVG 图标）
 ```
 
-## Gitee 发布
+## 代码管理与项目发布
 
-- 仓库：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project>
-- 三级项目分支：`l3-24006270205-zhao-junqing`
-- 分支地址：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/l3-24006270205-zhao-junqing>
+老师要求分两件事，本项目均已满足：
+
+1. **代码版本管理（开发过程中多次提交，能看到提交记录）**
+   - 仓库：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project>
+   - 三级项目分支：`l3-24006270205-zhao-junqing`
+   - 分支地址：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/l3-24006270205-zhao-junqing>
+   - 4 次以上规范提交：`docs` 初始化 → `feat` 页面 → `feat` 接口 → `feat` 一键启动 → `docs` 发布说明；未覆盖共享 `main` / `master`
+   - 同一分支与提交记录也同步到 GitHub 仓库 `zhao196111/advanced-web-design`（`github` remote）
+
+2. **项目发布（Netlify / GitHub Pages 均可，外网可访问）**
+   - 线上地址：<https://junqing-webdesign-2026.netlify.app/l3/>
+   - 纯静态部署：前端 16 个 mock 接口读取相对路径 `./data/*.json`，无 CDN、无外链，无需后端即可运行
+   - 本地运行仍可用 `一键启动.bat`（Node 后端 + 7 类真实 `/api/*` 接口）
 
 ## 接口与记录
 
