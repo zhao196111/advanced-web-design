@@ -43,14 +43,18 @@
 
 ## 在线地址与代码提交
 
-- 线上：https://junqing-webdesign-2026.netlify.app
+- 线上（平时作业总入口）：https://junqing-webdesign-2026.netlify.app
+- 平时作业主要发布页：`/swiper-task.html`、`/mobile/`、`/practice/`、`/2.html`、`/picture.html`、`/自我介绍.html`、`/docs/`、`/llm-demo.html`、`/web-elements/`
 - GitHub 仓库（课堂实践作品集，主提交平台）：https://github.com/zhao196111/advanced-web-design
 - Gitee 同步分支（课堂实践作品集）：https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/web-24006270205-zhao-junqing
 - Gitee 三级大作业源码分支：https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/l3-24006270205-zhao-junqing
 - GitHub 三级大作业源码分支：https://github.com/zhao196111/advanced-web-design/tree/l3-24006270205-zhao-junqing
 - 三级项目线上发布：https://junqing-webdesign-2026.netlify.app/l3/
 
-> 说明：老师要求分「代码版本管理」与「项目发布」两件事。代码管理看提交记录，Gitee / GitHub 两个平台的 `l3-` 分支均有多次规范提交；项目发布看外网可访问的网页，三级项目发布在 Netlify `/l3/`。Gitee 为全班共享仓库，两个项目都只推个人独立分支，不覆盖共享的 `main` / `master`。
+> 说明：老师要求分「代码版本管理」与「项目发布」两件事，且**平时作业与三级项目都适用**。
+> - 代码管理看提交记录：平时作业 `main` 分支共 20 次规范提交（2026-11-09 至 12-12，9 个不同日期，按 Swiper 综合任务、移动端四关、`zjq_` 前缀改造、LLM 应用、网页元素复现、四级项目报告等作业粒度分批），同步在 GitHub main 与 Gitee `web-24006270205-zhao-junqing`；三级项目 `l3-24006270205-zhao-junqing` 分支 5 次提交，同步在 Gitee / GitHub。
+> - 项目发布看外网可访问：平时作业发布在 Netlify 主站各页面，三级项目发布在 Netlify `/l3/`。
+> - Gitee 为全班共享仓库，两个项目都只推个人独立分支，不覆盖共享的 `main` / `master`。
 
 ## 指导教师
 
