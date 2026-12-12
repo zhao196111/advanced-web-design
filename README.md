@@ -47,8 +47,10 @@
 - GitHub 仓库（课堂实践作品集，主提交平台）：https://github.com/zhao196111/advanced-web-design
 - Gitee 同步分支（课堂实践作品集）：https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/web-24006270205-zhao-junqing
 - Gitee 三级大作业源码分支：https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/l3-24006270205-zhao-junqing
+- GitHub 三级大作业源码分支：https://github.com/zhao196111/advanced-web-design/tree/l3-24006270205-zhao-junqing
+- 三级项目线上发布：https://junqing-webdesign-2026.netlify.app/l3/
 
-> 说明：Gitee 为全班共享仓库，两个项目都只推个人独立分支，不覆盖共享的 `main` / `master`。三级大作业源代码以 `l3-` 分支为准；GitHub 上的是历次课堂实践作品集。
+> 说明：老师要求分「代码版本管理」与「项目发布」两件事。代码管理看提交记录，Gitee / GitHub 两个平台的 `l3-` 分支均有多次规范提交；项目发布看外网可访问的网页，三级项目发布在 Netlify `/l3/`。Gitee 为全班共享仓库，两个项目都只推个人独立分支，不覆盖共享的 `main` / `master`。
 
 ## 指导教师
 
