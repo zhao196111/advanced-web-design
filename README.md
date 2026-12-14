@@ -5,30 +5,34 @@
 说明：三级项目源代码；命名使用 zjq_ 前缀，不使用 CDN、框架或 jQuery。
 -->
 
-# 下厨房移动端模仿网站 · 三级项目
+# 下厨房 PC 端模仿网站 · 三级项目
 
 姓名：赵俊清｜学号：24006270205｜课程：高级网页设计I｜大模型：Tencent Hunyuan Hy（均衡）
 
 ## 项目概况
 
-本项目以下厨房首页为参考，使用原生 HTML5、CSS3、ES6+ JavaScript 实现移动端完整网站。采用路径 C：本地 JSON 数据 + fetch + localStorage 模拟接口与后台 CRUD；并额外提供零依赖 Node 原生后端 `zjq_server.js`，负责托管全部前端页面并暴露真实 HTTP `/api/*` 接口。所有图片、图标、字体均本地化，不使用 CDN、Vue、React、jQuery、Bootstrap 或任何 UI 组件库。
+本项目以下厨房首页为参考，使用原生 HTML5、CSS3、ES6+ JavaScript 实现 PC 端完整网站。按答辩意见完成**前后端代码物理分离**：
+
+- **`frontend/`**：纯前端，PC 端 10 个页面 + 统一样式 + 页面脚本 + 本地图片 + 种子 JSON。采用路径 C：本地 JSON 数据 + fetch + localStorage 模拟接口与页面交互。
+- **`backend/`**：Node 零依赖后端服务 `zjq_server.js`、**PC 端后台管理中心** `admin.html`、`backend/data/` 下 5 张 JSON 数据表、接口自测页与后台专用样式/脚本。
+
+前端页面内**不放置**「进入后台管理」「接口测试」等简便入口；后台通过独立网址（或 `backend/打开后台管理.bat`）访问，用于演示视频中的数据库增删改查。前后端同源（同一端口），共享浏览器数据层，后台改动后前端按 F5 即可看到。所有图片、图标、字体均本地化，不使用 CDN、Vue、React、jQuery、Bootstrap 或任何 UI 组件库。
 
 ## 一键启动（推荐）
 
 双击根目录 **`一键启动.bat`**，它会自动完成三件事：
 
-1. 启动**后端**：`node zjq_server.js`（端口 8205，含真实 `/api/*` 接口与 `/api/health`）
+1. 启动**后端**：`node backend/zjq_server.js`（端口 8205，含真实 `/api/*` 接口与 `/api/health`）
 2. 轮询等待服务就绪（最多 20 秒）
-3. 自动打开**默认浏览器**访问前端首页 <http://127.0.0.1:8205/index.html>
-
-启动完成后会弹出「下厨房 · 后端服务」窗口显示接口日志；关闭该窗口或按 `Ctrl+C` 即停止服务，也可以双击 **`停止服务.bat`** 一键停止。
+3. 自动打开**默认浏览器**访问前端首页 <http://127.0.0.1:8205/frontend/index.html>
 
 | 文件 | 作用 |
 | --- | --- |
-| `一键启动.bat` | 主推入口：启动前后端 + 自动打开网页 |
+| `一键启动.bat` | 主推入口：启动后端服务 + 自动打开前端首页 |
 | `start.bat` | 同上的等价入口，保留旧习惯 |
 | `停止服务.bat` | 一键停止 8205 端口上的后端进程 |
-| `zjq_server.js` | 零依赖 Node 后端（静态托管 + 7 个真实 HTTP 接口） |
+| `backend/打开后台管理.bat` | 直达 PC 端后台管理中心（演示视频用，不在前端页面放入口） |
+| `backend/zjq_server.js` | 零依赖 Node 后端（静态托管 + 7 个真实 HTTP 接口） |
 
 可选环境变量：
 
@@ -38,14 +42,28 @@
 | `ZJQ_NO_BROWSER` | 空 | 设为 `1` 时只启动服务、不自动打开浏览器 |
 | `ZJQ_NO_PAUSE` | 空 | 设为 `1` 时结束不等待按键，便于脚本调用 |
 
-> 若本机没有 Node.js，启动器会自动降级为 `python -m http.server 8205`：前端页面照常可用，只是没有 `/api/*` 真接口。页面本身使用 `js/zjq_api.js` 本地 mock，不依赖后端接口，因此两种模式都能正常演示。
+> 若本机没有 Node.js，启动器会自动降级为 `python -m http.server 8205`：前端页面照常可用，只是没有 `/api/*` 真接口。页面本身使用 `frontend/js/zjq_api.js` 本地 mock，不依赖后端接口，因此两种模式都能正常演示。
+
+## 前端、后台与数据库
+
+| 内容 | 地址 / 位置 |
+| --- | --- |
+| 前端首页（PC 端） | <http://127.0.0.1:8205/frontend/index.html> |
+| 后台管理中心（PC 端） | <http://127.0.0.1:8205/backend/admin.html?zjq_demo=1> |
+| 接口自测（后端工具） | <http://127.0.0.1:8205/backend/api-test.html> |
+| 后端数据库 | `backend/data/zjq_*.json`（5 张表），后台「数据库表」视图可直接查看 |
+| 后端接口 | <http://127.0.0.1:8205/api>、<http://127.0.0.1:8205/api/health> |
+
+- `?zjq_demo=1` 仅在本机 127.0.0.1 / localhost 生效，自动使用演示管理员态，免登录；也可以用 `admin` / `123456` 在前端登录页登录后访问后台。
+- 后台管理中心为 PC 端宽屏布局，含仪表盘、数据管理（菜谱/分类/用户的增删改查）、数据库表三个视图；侧栏「返回前端网站」可跳回前台。
+- 前后端同源共享 `zjq_l3_*` 数据层：后台新增/编辑/删除后，前端首页、列表页、搜索页按 F5 即可看到最新数据，用于演示视频。
 
 ## 本地运行（手动）
 
-1. 在该目录执行：
+1. 在项目根目录执行：
 
    ```bash
-   node zjq_server.js
+   node backend/zjq_server.js
    ```
 
    或仅启动静态服务：
@@ -54,21 +72,21 @@
    python -m http.server 8205
    ```
 
-2. 浏览器访问：<http://127.0.0.1:8205/index.html>
-3. 后端健康检查：<http://127.0.0.1:8205/api/health>；接口列表：<http://127.0.0.1:8205/api>
-4. 演示账号：`admin` / `123456`（管理员），`zhaojunqing` / `123456`（普通用户）
-5. 后台管理、个人中心、接口测试需要登录；截图演示可在地址后加 `?zjq_demo=1` 自动使用本机演示管理员态。
+2. 浏览器访问：<http://127.0.0.1:8205/frontend/index.html>
+3. 后台管理：<http://127.0.0.1:8205/backend/admin.html?zjq_demo=1>
+4. 后端健康检查：<http://127.0.0.1:8205/api/health>；接口列表：<http://127.0.0.1:8205/api>
+5. 演示账号：`admin` / `123456`（管理员），`zhaojunqing` / `123456`（普通用户）
 
 > 不能直接双击 `file://` 打开，因为 `fetch` 需要本地 HTTP 服务读取 JSON。
 
 ## 技术架构
 
-- 前台 10 页：`index.html`、`list.html`、`detail.html`、`login.html`、`register.html`、`profile.html`、`search.html`、`ai.html`、`ingredients.html`、`favorites.html`
-- 后台与工具页：`admin.html`、`api-test.html`
-- 统一样式：`css/zhaojunqing.css`
-- 接口层：`js/zjq_api.js`；公共组件：`js/zjq_common.js`
-- 后端服务：`zjq_server.js`（Node 内置 `http` / `fs` / `path` / `os`，零第三方依赖）
-- 本地数据：`data/*.json`；合并导出：`24006270205-赵俊清-data.json`
+- 前台 10 页（`frontend/`）：`index.html`、`list.html`、`detail.html`、`login.html`、`register.html`、`profile.html`、`search.html`、`ai.html`、`ingredients.html`、`favorites.html`
+- 后台与工具页（`backend/`）：`admin.html`（PC 端）、`api-test.html`
+- 前端样式：`frontend/css/zhaojunqing.css`；后台 PC 样式：`backend/css/zjq_backend.css`
+- 前端接口层：`frontend/js/zjq_api.js`；公共组件：`frontend/js/zjq_common.js`
+- 后端服务：`backend/zjq_server.js`（Node 内置 `http` / `fs` / `path` / `os`，零第三方依赖）
+- 后端数据库：`backend/data/*.json`；合并导出：`backend/24006270205-赵俊清-data.json`
 - 动效：CSS3 transition / keyframes + Canvas 粒子背景 + Canvas 统计柱状图
 - 交互：轮播、Tab、滚动监听、localStorage、表单校验、搜索过滤、分页、收藏，共 8 类
 
@@ -76,23 +94,29 @@
 
 ```text
 xiachufang-mobile-website/
-├── index.html ... favorites.html
-├── admin.html
-├── api-test.html
-├── 一键启动.bat          ← 推荐：启动前后端并自动打开浏览器
-├── start.bat              ← 等价入口
+├── frontend/                       ← 前端（PC 端，纯前端）
+│   ├── index.html ... favorites.html（10 个页面）
+│   ├── css/zhaojunqing.css
+│   ├── js/zjq_*.js                 ← 接口层、公共组件、页面脚本
+│   ├── data/zjq_*.json             ← 前端种子数据
+│   └── images/                     ← 18 张本地菜品图 + 6 个本地 SVG 图标
+├── backend/                        ← 后端（PC 端后台 + 数据库 + 服务）
+│   ├── zjq_server.js               ← 零依赖 Node 后端
+│   ├── admin.html                  ← PC 端后台管理中心
+│   ├── api-test.html               ← 接口自测（后端工具）
+│   ├── css/zjq_backend.css         ← PC 端后台专用样式
+│   ├── js/zjq_*.js                 ← 后台脚本与接口层副本
+│   ├── data/zjq_*.json             ← 后端数据库（5 张表）
+│   ├── 24006270205-赵俊清-database.md
+│   ├── 24006270205-赵俊清-interface.md
+│   ├── 24006270205-赵俊清-data.json
+│   └── 打开后台管理.bat
+├── 一键启动.bat                   ← 推荐：启动后端并自动打开前端首页
+├── start.bat                      ← 等价入口
 ├── 停止服务.bat
-├── zjq_server.js          ← 零依赖 Node 后端
 ├── agents.md
 ├── README.md
-├── 24006270205-赵俊清-prompt.md
-├── 24006270205-赵俊清-interface.md
-├── 24006270205-赵俊清-database.md
-├── 24006270205-赵俊清-data.json
-├── css/zhaojunqing.css
-├── js/zjq_*.js
-├── data/zjq_*.json
-└── images/（18 张本地菜品图 + 6 个本地 SVG 图标）
+└── 24006270205-赵俊清-prompt.md
 ```
 
 ## 代码管理与项目发布
@@ -113,7 +137,7 @@ xiachufang-mobile-website/
 
 ## 接口与记录
 
-- 前端 16 个 mock 接口 + 后端 7 个真实 HTTP 接口说明见 `24006270205-赵俊清-interface.md`
-- JSON 数据结构与测试数据说明见 `24006270205-赵俊清-database.md`
+- 前端 16 个 mock 接口 + 后端 7 个真实 HTTP 接口说明见 `backend/24006270205-赵俊清-interface.md`
+- JSON 数据结构与测试数据说明见 `backend/24006270205-赵俊清-database.md`
 - 提示词记录不少于 10 条，见 `24006270205-赵俊清-prompt.md`
 - 演示视频与项目报告由本人按模板另行提交

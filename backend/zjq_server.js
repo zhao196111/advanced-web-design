@@ -1,10 +1,11 @@
 /*
 姓名：赵俊清 | 学号：24006270205 |
 时间：2026-12-10 | 大模型：Tencent Hunyuan Hy（均衡）
-文件名：zjq_server.js
-说明：三级项目源代码；零依赖 Node 原生后端，静态托管前端页面并提供真实 /api/* 接口。
+文件名：backend/zjq_server.js
+说明：三级项目后端源代码；零依赖 Node 原生后端，静态托管 frontend/ 与 backend/ 两个目录，
+      读取 backend/data/ 下的数据库表并提供真实 /api/* 接口。前后端代码物理分离，同源以便共享浏览器数据。
       命名使用 zjq_ 前缀，不使用 CDN、框架或 jQuery。
-      启动：node zjq_server.js        默认端口 8205，可用 ZJQ_PORT 覆盖。
+      启动：node backend/zjq_server.js        默认端口 8205，可用 ZJQ_PORT 覆盖。
       停止：关闭本窗口或按 Ctrl+C。
 */
 
@@ -15,7 +16,9 @@ const zjq_fs = require('fs');
 const zjq_path = require('path');
 const zjq_os = require('os');
 
-const zjq_root = __dirname;
+/* zjq_root：整个项目根（静态托管根）；zjq_backendRoot：后端代码与数据库所在目录 */
+const zjq_root = zjq_path.join(__dirname, '..');
+const zjq_backendRoot = __dirname;
 const zjq_port = Number(process.env.ZJQ_PORT || 8205);
 
 const zjq_mime = {
@@ -37,7 +40,7 @@ const zjq_mime = {
     '.bat': 'text/plain; charset=utf-8'
 };
 
-/* 真实数据表：接口名 -> data/ 下的 JSON 文件 */
+/* 真实数据表：接口名 -> backend/data/ 下的 JSON 文件（后端数据库） */
 const zjq_tables = {
     recipes: 'zjq_recipes.json',
     categories: 'zjq_categories.json',
@@ -46,11 +49,12 @@ const zjq_tables = {
     users: 'zjq_users.json'
 };
 
+/* 前台页面（frontend/），后台页面（backend/）分开登记 */
 const zjq_pages = [
     'index.html', 'list.html', 'detail.html', 'login.html', 'register.html',
-    'profile.html', 'search.html', 'ai.html', 'ingredients.html', 'favorites.html',
-    'admin.html', 'api-test.html'
+    'profile.html', 'search.html', 'ai.html', 'ingredients.html', 'favorites.html'
 ];
+const zjq_backendPages = ['admin.html', 'api-test.html'];
 
 function zjq_lanIps() {
     const zjq_out = [];
@@ -90,7 +94,7 @@ function zjq_fail(zjq_res, zjq_status, zjq_msg) {
 function zjq_readTable(zjq_key) {
     const zjq_file = zjq_tables[zjq_key];
     if (!zjq_file) return null;
-    const zjq_full = zjq_path.join(zjq_root, 'data', zjq_file);
+    const zjq_full = zjq_path.join(zjq_backendRoot, 'data', zjq_file);
     try {
         return JSON.parse(zjq_fs.readFileSync(zjq_full, 'utf8'));
     } catch (zjq_err) {
@@ -177,7 +181,11 @@ function zjq_serveStatic(zjq_res, zjq_pathname) {
     } catch (zjq_err) {
         zjq_rel = zjq_pathname;
     }
-    if (zjq_rel === '/' || zjq_rel === '') zjq_rel = '/index.html';
+    if (zjq_rel === '/' || zjq_rel === '') zjq_rel = '/frontend/index.html';
+    /* 兼容旧地址：不带 /frontend/ 或 /backend/ 前缀的资源一律映射到 frontend/ */
+    if (zjq_rel.indexOf('/frontend/') !== 0 && zjq_rel.indexOf('/backend/') !== 0) {
+        zjq_rel = '/frontend' + zjq_rel;
+    }
 
     const zjq_full = zjq_path.resolve(zjq_root, '.' + zjq_rel);
     if (zjq_full !== zjq_root && !zjq_full.startsWith(zjq_root + zjq_path.sep)) {
@@ -189,7 +197,7 @@ function zjq_serveStatic(zjq_res, zjq_pathname) {
         if (zjq_err || !zjq_stat.isFile()) {
             zjq_res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
             zjq_res.end('<!doctype html><meta charset="utf-8"><title>404</title>' +
-                        '<h1>404 页面不存在</h1><p><a href="/index.html">返回首页</a></p>');
+                        '<h1>404 页面不存在</h1><p><a href="/frontend/index.html">返回前端首页</a></p>');
             return;
         }
         const zjq_ext = zjq_path.extname(zjq_full).toLowerCase();
@@ -245,8 +253,11 @@ const zjq_server = zjq_http.createServer(function (zjq_req, zjq_res) {
             zjq_port: zjq_port,
             zjq_time: new Date().toISOString(),
             zjq_pages: zjq_pages,
+            zjq_backendPages: zjq_backendPages,
             zjq_tables: Object.keys(zjq_tables),
-            zjq_static: zjq_root
+            zjq_static: zjq_root,
+            zjq_frontend: 'frontend/',
+            zjq_backend: 'backend/'
         }, '后端运行正常');
         return;
     }
@@ -283,19 +294,20 @@ zjq_server.on('error', function (zjq_err) {
 
 zjq_server.listen(zjq_port, '0.0.0.0', function () {
     console.log('==========================================================');
-    console.log('  下厨房移动端模仿网站 · 三级项目 · 后端服务已启动');
+    console.log('  下厨房三级项目 · 后端服务已启动（frontend/ 与 backend/ 分离）');
     console.log('  姓名：赵俊清    学号：24006270205');
     console.log('==========================================================');
-    console.log('  前端首页（本机）：http://127.0.0.1:' + zjq_port + '/index.html');
+    console.log('  前端首页（本机）：http://127.0.0.1:' + zjq_port + '/frontend/index.html');
     zjq_lanIps().forEach(function (zjq_ip) {
-        console.log('  前端首页（局域网）：http://' + zjq_ip + ':' + zjq_port + '/index.html');
+        console.log('  前端首页（局域网）：http://' + zjq_ip + ':' + zjq_port + '/frontend/index.html');
     });
+    console.log('  后台管理（PC 端）：http://127.0.0.1:' + zjq_port + '/backend/admin.html?zjq_demo=1');
     console.log('  健康检查：http://127.0.0.1:' + zjq_port + '/api/health');
     console.log('  接口列表：http://127.0.0.1:' + zjq_port + '/api');
     console.log('  数据接口：/api/recipes  /api/categories  /api/ingredients');
     console.log('            /api/faq  /api/users（已脱敏）  /api/stats');
     console.log('  查询参数：zjq_id  zjq_keyword  zjq_page  zjq_pageSize');
-    console.log('  前台页面：' + zjq_pages.length + ' 个   数据表：' + Object.keys(zjq_tables).length + ' 张');
+    console.log('  前端页面：' + zjq_pages.length + ' 个   后台页面：' + zjq_backendPages.length + ' 个   数据表：' + Object.keys(zjq_tables).length + ' 张');
     console.log('  统一响应：{ code, message, data }');
     console.log('----------------------------------------------------------');
     console.log('  停止服务：关闭本窗口，或在本窗口按 Ctrl+C');

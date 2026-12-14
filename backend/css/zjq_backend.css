@@ -1,0 +1,194 @@
+/*
+姓名：赵俊清 | 学号：24006270205 |
+时间：2026-12-14 | 大模型：Tencent Hunyuan Hy（均衡）
+文件名：backend/css/zjq_backend.css
+说明：三级项目后端管理页专用 PC 端样式；与 frontend/ 的移动端样式完全分离。
+      命名使用 zjq_ 前缀，不使用 CDN、框架或 jQuery。
+*/
+:root {
+    --zjq_paper: #F6F3EC;
+    --zjq_ink: #1A1915;
+    --zjq_red: #A5341F;
+    --zjq_line: #DED9CD;
+    --zjq_muted: #6B665C;
+    --zjq_card: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--zjq_paper);
+    color: var(--zjq_ink);
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.zjq_pcLayout { display: flex; min-height: 100vh; }
+
+/* 左侧导航 */
+.zjq_pcSide {
+    width: 238px;
+    flex: 0 0 238px;
+    background: var(--zjq_ink);
+    color: var(--zjq_paper);
+    padding: 24px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+.zjq_pcBrand { padding: 0 8px 22px; border-bottom: 1px solid rgba(246,243,236,.18); }
+.zjq_pcLogo { display: block; font-size: 24px; font-weight: 800; letter-spacing: 4px; color: #F3B39B; }
+.zjq_pcBrand small { display: block; margin-top: 4px; font-size: 12px; color: #B9B3A7; }
+.zjq_pcNav { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.zjq_pcNavItem {
+    text-align: left;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #D8D3C8;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+.zjq_pcNavItem:hover { background: rgba(246,243,236,.1); color: #fff; }
+.zjq_pcNavItem.zjq_pcActive { background: var(--zjq_red); color: #fff; font-weight: 700; }
+.zjq_pcSideFoot { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid rgba(246,243,236,.18); }
+.zjq_pcLink { color: #F3B39B; text-decoration: none; font-size: 13px; }
+.zjq_pcLink:hover { text-decoration: underline; }
+.zjq_pcMeta { margin-top: 12px; color: #8F8A80; font-size: 11px; line-height: 1.8; }
+
+/* 右侧主区 */
+.zjq_pcMain { flex: 1; min-width: 0; padding: 0 30px 40px; }
+.zjq_pcTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0 18px;
+    border-bottom: 1px solid var(--zjq_line);
+    margin-bottom: 22px;
+}
+.zjq_pcTop h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+.zjq_pcTopRight { display: flex; align-items: center; gap: 14px; }
+.zjq_pcBadge { padding: 4px 12px; border-radius: 20px; background: #F3E3DC; color: var(--zjq_red); font-size: 12px; font-weight: 700; }
+.zjq_pcHint { color: var(--zjq_muted); font-size: 12px; }
+.zjq_pcHidden { display: none; }
+
+.zjq_pcCard {
+    background: var(--zjq_card);
+    border: 1px solid var(--zjq_line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+.zjq_pcCard h2 { margin: 0 0 14px; font-size: 16px; }
+.zjq_pcCard p { margin: 0; color: var(--zjq_muted); font-size: 13px; }
+.zjq_pcCard canvas { width: 100%; height: 260px; }
+
+.zjq_pcStatGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.zjq_pcStat { background: var(--zjq_card); border: 1px solid var(--zjq_line); border-radius: 10px; padding: 18px 20px; }
+.zjq_pcStat strong { display: block; font-size: 30px; line-height: 1.2; color: var(--zjq_red); }
+.zjq_pcStat span { color: var(--zjq_muted); font-size: 12px; }
+
+/* 工具条与表格 */
+.zjq_pcToolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.zjq_adminTabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.zjq_tab {
+    padding: 8px 18px;
+    border: 1px solid var(--zjq_line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--zjq_muted);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.zjq_tab.zjq_active { background: var(--zjq_red); border-color: var(--zjq_red); color: #fff; font-weight: 700; }
+.zjq_pcSearchRow { display: flex; gap: 8px; }
+.zjq_input, .zjq_select, .zjq_textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--zjq_line);
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+}
+.zjq_pcSearchRow .zjq_input { width: 240px; }
+.zjq_input:focus { border-color: var(--zjq_red); box-shadow: 0 0 0 3px rgba(165,52,31,.1); }
+.zjq_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--zjq_red);
+    color: #fff;
+    font-weight: 700;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.zjq_btn:hover { background: #8B2A18; }
+.zjq_btn.zjq_ghost { background: #fff; color: var(--zjq_red); border: 1px solid var(--zjq_red); }
+.zjq_btn.zjq_gray { background: #EFEBE2; color: var(--zjq_muted); }
+.zjq_btnRow { display: flex; gap: 8px; flex-wrap: wrap; }
+.zjq_pcPager { margin-top: 14px; }
+.zjq_statusLine { margin: 10px 0; padding: 9px 12px; border-radius: 8px; background: #EFEBE2; color: var(--zjq_muted); font-size: 12px; }
+.zjq_statusLine.zjq_err { background: #FBE4E0; color: #A5341F; }
+.zjq_tableWrap { overflow-x: auto; border: 1px solid var(--zjq_line); border-radius: 10px; background: #fff; }
+.zjq_table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.zjq_table th, .zjq_table td { padding: 11px 12px; border-bottom: 1px solid var(--zjq_line); text-align: left; font-size: 13px; }
+.zjq_table th { background: #F0ECE3; font-weight: 700; white-space: nowrap; }
+.zjq_table tr:last-child td { border-bottom: 0; }
+.zjq_table td .zjq_btn { padding: 5px 12px; font-size: 12px; }
+.zjq_table .zjq_pcMono { font-family: Consolas, "Courier New", monospace; font-size: 12px; color: var(--zjq_muted); }
+
+/* 数据库视图 */
+.zjq_pcDbGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.zjq_pcDbCard { border: 1px solid var(--zjq_line); border-radius: 10px; padding: 14px 16px; background: #FCFAF5; cursor: pointer; }
+.zjq_pcDbCard:hover { border-color: var(--zjq_red); }
+.zjq_pcDbCard.zjq_pcDbOn { border-color: var(--zjq_red); background: #FBF0EC; }
+.zjq_pcDbCard h3 { margin: 0 0 6px; font-size: 15px; }
+.zjq_pcDbCard p { margin: 0; font-size: 12px; }
+.zjq_pcDbFile { font-family: Consolas, "Courier New", monospace; color: var(--zjq_muted); font-size: 11px; }
+.zjq_pcFields { color: var(--zjq_muted); font-size: 12px; word-break: break-all; margin-top: 8px !important; }
+.zjq_pcCount { color: var(--zjq_red); font-weight: 700; }
+
+/* 弹窗与提示 */
+.zjq_modalMask { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px; background: rgba(26,25,21,.5); }
+.zjq_modalMask.zjq_hidden { display: none; }
+.zjq_modal { width: min(560px, 100%); max-height: 84vh; overflow-y: auto; padding: 22px; border-radius: 12px; background: #fff; }
+.zjq_modal h3 { margin: 0 0 16px; font-size: 18px; }
+.zjq_field { margin-bottom: 12px; }
+.zjq_label { display: block; margin-bottom: 5px; font-size: 12px; color: var(--zjq_muted); }
+.zjq_toast {
+    position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 20px); z-index: 60;
+    max-width: 80%; padding: 10px 18px; border-radius: 20px; background: rgba(26,25,21,.92);
+    color: #fff; opacity: 0; pointer-events: none; transition: .25s ease; font-size: 13px;
+}
+.zjq_toast.zjq_show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 接口自测结果卡片 */
+.zjq_ioCard { background: #fff; border: 1px solid var(--zjq_line); border-radius: 10px; padding: 14px 16px; }
+.zjq_ioCard h4 { margin: 0 0 8px; font-size: 13px; }
+.zjq_ioBody {
+    margin: 0; padding: 10px 12px; background: #F6F3EC; border-radius: 6px;
+    font: 12px/1.6 Consolas, "Courier New", monospace;
+    white-space: pre-wrap; word-break: break-all; max-height: 220px; overflow: auto;
+}
+
+@media (max-width: 980px) {
+    .zjq_pcStatGrid { grid-template-columns: repeat(2, 1fr); }
+    .zjq_pcSide { width: 190px; flex-basis: 190px; }
+    .zjq_pcMain { padding: 0 18px 30px; }
+}

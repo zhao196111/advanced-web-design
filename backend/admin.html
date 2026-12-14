@@ -1,0 +1,111 @@
+<!--
+姓名：赵俊清 | 学号：24006270205 |
+时间：2026-12-14 | 大模型：Tencent Hunyuan Hy（均衡）
+文件名：backend/admin.html
+说明：三级项目后台管理中心（PC 端宽屏布局）；与 frontend/ 移动端前台页面物理分离。
+      提供仪表盘、数据增删改查、数据库表查看，通过独立 URL 访问，不在前端页面放置入口。
+      命名使用 zjq_ 前缀，不使用 CDN、框架或 jQuery。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下厨房 · 后台管理中心（PC 端）｜赵俊清 24006270205</title>
+    <link rel="stylesheet" href="css/zjq_backend.css">
+</head>
+<body>
+<div class="zjq_pcLayout">
+
+    <aside class="zjq_pcSide">
+        <div class="zjq_pcBrand">
+            <span class="zjq_pcLogo">下厨房</span>
+            <small>后台管理中心 · PC 端</small>
+        </div>
+        <nav class="zjq_pcNav" id="zjq_pcNav">
+            <button class="zjq_pcNavItem zjq_pcActive" type="button" data-zjq-view="dashboard">仪表盘</button>
+            <button class="zjq_pcNavItem" type="button" data-zjq-view="crud">数据管理（增删改查）</button>
+            <button class="zjq_pcNavItem" type="button" data-zjq-view="database">数据库表</button>
+        </nav>
+        <div class="zjq_pcSideFoot">
+            <a class="zjq_pcLink" href="../frontend/index.html">返回前端网站 ↗</a>
+            <div class="zjq_pcMeta">24006270205 赵俊清<br>后端服务端口 8205<br>数据表目录 backend/data/</div>
+        </div>
+    </aside>
+
+    <main class="zjq_pcMain">
+        <header class="zjq_pcTop">
+            <h1 id="zjq_pcTitle">仪表盘</h1>
+            <div class="zjq_pcTopRight">
+                <span class="zjq_pcBadge" id="zjq_adminUser">管理员</span>
+                <span class="zjq_pcHint">前后端同源 · 改动写入共享数据层</span>
+            </div>
+        </header>
+
+        <!-- 视图 1：仪表盘 -->
+        <section class="zjq_pcView" id="zjq_pcViewDashboard">
+            <div class="zjq_pcStatGrid" id="zjq_pcStatGrid"></div>
+            <div class="zjq_pcCard">
+                <h2>各分类菜谱数量（统计接口驱动）</h2>
+                <canvas id="zjq_adminChart"></canvas>
+            </div>
+            <div class="zjq_pcCard">
+                <h2>数据表概览</h2>
+                <div id="zjq_pcDbMini"></div>
+            </div>
+        </section>
+
+        <!-- 视图 2：数据增删改查 -->
+        <section class="zjq_pcView zjq_pcHidden" id="zjq_pcViewCrud">
+            <div class="zjq_pcToolbar">
+                <div class="zjq_adminTabs" id="zjq_adminTabs"></div>
+                <div class="zjq_pcSearchRow">
+                    <input class="zjq_input" id="zjq_adminSearch" placeholder="搜索当前实体">
+                    <button class="zjq_btn" type="button" id="zjq_adminAdd">＋ 新增记录</button>
+                </div>
+            </div>
+            <div class="zjq_statusLine" id="zjq_adminStatus">正在读取后台接口…</div>
+            <div class="zjq_tableWrap">
+                <table class="zjq_table"><thead id="zjq_adminHead"></thead><tbody id="zjq_adminBody"></tbody></table>
+            </div>
+            <div class="zjq_btnRow zjq_pcPager">
+                <button class="zjq_btn zjq_gray" type="button" id="zjq_adminPrev">上一页</button>
+                <button class="zjq_btn zjq_gray" type="button" id="zjq_adminNext">下一页</button>
+            </div>
+            <div class="zjq_pcCard">
+                <h2>与前端页面的联动</h2>
+                <p>此处的新增 / 编辑 / 删除写入浏览器共享数据层，前端首页、列表页、搜索页与该后台同源。保存后回到前端页面按 F5，即可看到最新数据；侧栏「返回前端网站」可直接跳转。</p>
+            </div>
+        </section>
+
+        <!-- 视图 3：数据库表 -->
+        <section class="zjq_pcView zjq_pcHidden" id="zjq_pcViewDatabase">
+            <div class="zjq_pcCard">
+                <h2>后端数据库（backend/data/ 下 5 张 JSON 表）</h2>
+                <div class="zjq_pcDbGrid" id="zjq_pcDbList"></div>
+            </div>
+            <div class="zjq_pcCard">
+                <h2 id="zjq_pcDbTitle">表数据（点击查看左侧表）</h2>
+                <div id="zjq_pcDbBody"><p>点击上方任意数据表，查看表结构与运行时记录。</p></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="zjq_modalMask zjq_hidden" id="zjq_adminModal">
+    <div class="zjq_modal">
+        <h3 id="zjq_modalTitle">编辑记录</h3>
+        <div id="zjq_modalFields"></div>
+        <div class="zjq_btnRow">
+            <button class="zjq_btn" type="button" id="zjq_modalSave">保存</button>
+            <button class="zjq_btn zjq_gray" type="button" id="zjq_modalCancel">取消</button>
+        </div>
+    </div>
+</div>
+<div id="zjq_toast" class="zjq_toast" role="status"></div>
+
+<script src="js/zjq_api.js"></script>
+<script src="js/zjq_common.js"></script>
+<script src="js/zjq_admin.js"></script>
+</body>
+</html>

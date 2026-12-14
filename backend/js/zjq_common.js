@@ -105,7 +105,11 @@ window.zjq_common = (function () {
         const zjq_user = window.zjq_api.zjq_currentUser();
         if (!zjq_token || !zjq_user) {
             const zjq_target = zjq_redirect || location.pathname.split("/").pop();
-            location.href = "login.html?zjq_redirect=" + encodeURIComponent(zjq_target);
+            /* 后台页位于 backend/，登录页在 frontend/，需跨目录回跳 */
+            const zjq_isBackend = location.pathname.indexOf("/backend/") === 0;
+            const zjq_loginPage = zjq_isBackend ? "../frontend/login.html" : "login.html";
+            const zjq_back = (zjq_isBackend ? "../backend/" : "") + zjq_target;
+            location.href = zjq_loginPage + "?zjq_redirect=" + encodeURIComponent(zjq_back);
             return null;
         }
         return zjq_user;

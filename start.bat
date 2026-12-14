@@ -15,13 +15,13 @@ if "%ZJQ_PORT%"=="" set "ZJQ_PORT=8205"
 
 echo.
 echo  ==========================================================
-echo    下厨房移动端模仿网站 · 三级项目 · 一键启动
+echo    下厨房三级项目 · 前后端分离 · 一键启动
 echo    姓名：赵俊清    学号：24006270205
 echo  ==========================================================
 echo.
 
 REM 端口已有服务时直接打开网页，避免重复启动报错
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; try { $zjq_r = Invoke-WebRequest -Uri 'http://127.0.0.1:%ZJQ_PORT%/index.html' -UseBasicParsing -TimeoutSec 1; if ($zjq_r.StatusCode -eq 200) { 'ALREADY_RUNNING' } } catch { 'NOT_RUNNING' }" | findstr /C:"ALREADY_RUNNING" >nul
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; try { $zjq_r = Invoke-WebRequest -Uri 'http://127.0.0.1:%ZJQ_PORT%/frontend/index.html' -UseBasicParsing -TimeoutSec 1; if ($zjq_r.StatusCode -eq 200) { 'ALREADY_RUNNING' } } catch { 'NOT_RUNNING' }" | findstr /C:"ALREADY_RUNNING" >nul
 if %errorlevel%==0 goto ZJQ_ALREADY
 
 where node >nul 2>nul
@@ -36,8 +36,8 @@ pause
 exit /b 1
 
 :ZJQ_NODE
-echo  [1/3] 启动后端：Node 原生服务 zjq_server.js（端口 %ZJQ_PORT%）
-start "下厨房 · 后端服务 %ZJQ_PORT%" cmd /k "chcp 65001 >nul && node zjq_server.js"
+echo  [1/3] 启动后端：Node 原生服务 backend/zjq_server.js（端口 %ZJQ_PORT%）
+start "下厨房 · 后端服务 %ZJQ_PORT%" cmd /k "chcp 65001 >nul && node backend/zjq_server.js"
 goto ZJQ_WAIT
 
 :ZJQ_PYTHON
@@ -52,7 +52,7 @@ goto ZJQ_WAIT
 
 :ZJQ_WAIT
 echo  [2/3] 等待后端服务就绪（最多 20 秒）...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; $zjq_ok = 0; for ($zjq_i = 0; $zjq_i -lt 40; $zjq_i++) { try { $zjq_r = Invoke-WebRequest -Uri 'http://127.0.0.1:%ZJQ_PORT%/index.html' -UseBasicParsing -TimeoutSec 2; if ($zjq_r.StatusCode -eq 200) { $zjq_ok = 1; break } } catch {}; Start-Sleep -Milliseconds 500 }; if ($zjq_ok -eq 1) { 'SERVICE_READY' } else { 'SERVICE_TIMEOUT' }" | findstr /C:"SERVICE_READY" >nul
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; $zjq_ok = 0; for ($zjq_i = 0; $zjq_i -lt 40; $zjq_i++) { try { $zjq_r = Invoke-WebRequest -Uri 'http://127.0.0.1:%ZJQ_PORT%/frontend/index.html' -UseBasicParsing -TimeoutSec 2; if ($zjq_r.StatusCode -eq 200) { $zjq_ok = 1; break } } catch {}; Start-Sleep -Milliseconds 500 }; if ($zjq_ok -eq 1) { 'SERVICE_READY' } else { 'SERVICE_TIMEOUT' }" | findstr /C:"SERVICE_READY" >nul
 if %errorlevel%==0 goto ZJQ_OPEN
 echo  [错误] 后端服务未在 20 秒内就绪，请查看弹出的后端窗口日志。
 pause
@@ -65,7 +65,7 @@ goto ZJQ_OPEN
 :ZJQ_OPEN
 if "%ZJQ_NO_BROWSER%"=="1" goto ZJQ_SKIP_OPEN
 echo  [3/3] 正在自动打开默认浏览器首页 ...
-start "" "http://127.0.0.1:%ZJQ_PORT%/index.html"
+start "" "http://127.0.0.1:%ZJQ_PORT%/frontend/index.html"
 goto ZJQ_DONE
 
 :ZJQ_SKIP_OPEN
@@ -76,9 +76,10 @@ goto ZJQ_DONE
 echo.
 echo  ==========================================================
 echo   启动完成
-echo   前端首页    ：http://127.0.0.1:%ZJQ_PORT%/index.html
+echo   前端首页    ：http://127.0.0.1:%ZJQ_PORT%/frontend/index.html
 echo   后端健康检查：http://127.0.0.1:%ZJQ_PORT%/api/health
 echo   接口列表    ：http://127.0.0.1:%ZJQ_PORT%/api
+echo   后台管理(PC)：http://127.0.0.1:%ZJQ_PORT%/backend/admin.html?zjq_demo=1
 echo   演示账号    ：admin / 123456
 echo.
 echo   后端运行在弹出的「下厨房 · 后端服务」窗口中，
