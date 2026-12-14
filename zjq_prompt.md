@@ -499,4 +499,14 @@
 
 ---
 
+## 030
+
+- **时间**：2026-12-14 14:59:07 +0800
+- **模型**：Tencent Hunyuan Hy（均衡）
+- **提示词内容**：`如果他让我展示后端数据库，并且演示增删改查以及在前段的效果怎么做`
+- **执行动作**：实地核查 `zjq_admin.js`（166 行）与 `zjq_api.js` 中 `zjq_adminList`/`zjq_adminSave`/`zjq_adminDelete`/`zjq_getStats` 的实现行号、localStorage 版本缓存 `zjq_l3_version`、5 张 JSON 表字段、后端 `zjq_server.js` 的 7 个只读 GET 接口；给出「展示数据库 → 增删改查四项 → 前端看到反应」的可照做演示脚本与如实架构说明。
+- **备注**：用户从 029 号「只教 JS」扩展回完整链路演示。关键核实结论：CRUD 写在前端接口层 `zjq_api.js` 并落到 `localStorage`（`zjq_l3_*`），后端 `/api/*` 是 GET 只读；新增记录无 `zjq_categoryId` 字段，而 `zjq_getStats` 分布图按 `zjq_categoryId` 统计，故柱状图分布不随新增变化，现场不可误演示。
+
+---
+
 <!-- APPEND_HERE -->
