@@ -1,0 +1,84 @@
+{
+  "_zjq_meta": {
+    "姓名": "赵俊清",
+    "学号": "24006270205",
+    "时间": "2026-12-10",
+    "大模型": "Tencent Hunyuan Hy（均衡）",
+    "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+  },
+  "zjq_table": "zjq_users",
+  "zjq_rows": [
+    {
+      "zjq_id": 1,
+      "zjq_username": "admin",
+      "zjq_nickname": "后台管理员",
+      "zjq_email": "admin@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "admin",
+      "zjq_avatar": "A"
+    },
+    {
+      "zjq_id": 2,
+      "zjq_username": "zhaojunqing",
+      "zjq_nickname": "赵俊清",
+      "zjq_email": "zjq@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "user",
+      "zjq_avatar": "赵"
+    },
+    {
+      "zjq_id": 3,
+      "zjq_username": "xiangshou",
+      "zjq_nickname": "相知相守下厨房",
+      "zjq_email": "user3@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "user",
+      "zjq_avatar": "相"
+    },
+    {
+      "zjq_id": 4,
+      "zjq_username": "xiaomei",
+      "zjq_nickname": "猪油小妹",
+      "zjq_email": "user4@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "user",
+      "zjq_avatar": "妹"
+    },
+    {
+      "zjq_id": 5,
+      "zjq_username": "sunny",
+      "zjq_nickname": "尚雯Sunny",
+      "zjq_email": "user5@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "user",
+      "zjq_avatar": "S"
+    },
+    {
+      "zjq_id": 6,
+      "zjq_username": "yinyin",
+      "zjq_nickname": "爱心大厨印印妈",
+      "zjq_email": "user6@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "user",
+      "zjq_avatar": "印"
+    },
+    {
+      "zjq_id": 7,
+      "zjq_username": "amei",
+      "zjq_nickname": "阿欣的小食光",
+      "zjq_email": "user7@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "user",
+      "zjq_avatar": "欣"
+    },
+    {
+      "zjq_id": 8,
+      "zjq_username": "jieniu",
+      "zjq_nickname": "婧妞美食",
+      "zjq_email": "user8@xiachufang.local",
+      "zjq_passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "zjq_role": "user",
+      "zjq_avatar": "婧"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "_zjq_meta": {
+    "姓名": "赵俊清",
+    "学号": "24006270205",
+    "时间": "2026-12-10",
+    "大模型": "Tencent Hunyuan Hy（均衡）",
+    "说明": "高级网页设计I三级项目：以下厨房为题材的移动端完整网站，路径C本地JSON/mock，全部资源本地化。"
+  },
+  "zjq_table": "zjq_ingredients",
+  "zjq_rows": [
+    {
+      "zjq_id": 1,
+      "zjq_name": "白菜",
+      "zjq_img": "images/zjq_food_1.jpg",
+      "zjq_season": "冬"
+    },
+    {
+      "zjq_id": 2,
+      "zjq_name": "萝卜",
+      "zjq_img": "images/zjq_food_2.jpg",
+      "zjq_season": "冬"
+    },
+    {
+      "zjq_id": 3,
+      "zjq_name": "南瓜",
+      "zjq_img": "images/zjq_food_3.jpg",
+      "zjq_season": "秋"
+    },
+    {
+      "zjq_id": 4,
+      "zjq_name": "虾皮",
+      "zjq_img": "images/zjq_food_4.jpg",
+      "zjq_season": "四季"
+    },
+    {
+      "zjq_id": 5,
+      "zjq_name": "牛腩",
+      "zjq_img": "images/zjq_food_5.jpg",
+      "zjq_season": "冬"
+    },
+    {
+      "zjq_id": 6,
+      "zjq_name": "菠菜",
+      "zjq_img": "images/zjq_food_6.jpg",
+      "zjq_season": "春"
+    },
+    {
+      "zjq_id": 7,
+      "zjq_name": "芹菜",
+      "zjq_img": "images/zjq_food_7.jpg",
+      "zjq_season": "春"
+    },
+    {
+      "zjq_id": 8,
+      "zjq_name": "娃娃菜",
+      "zjq_img": "images/zjq_food_8.jpg",
+      "zjq_season": "冬"
+    },
+    {
+      "zjq_id": 9,
+      "zjq_name": "青菜",
+      "zjq_img": "images/zjq_food_9.jpg",
+      "zjq_season": "四季"
+    },
+    {
+      "zjq_id": 10,
+      "zjq_name": "胡萝卜",
+      "zjq_img": "images/zjq_food_10.jpg",
+      "zjq_season": "秋"
+    },
+    {
+      "zjq_id": 11,
+      "zjq_name": "藕",
+      "zjq_img": "images/zjq_food_11.jpg",
+      "zjq_season": "秋"
+    },
+    {
+      "zjq_id": 12,
+      "zjq_name": "香菇",
+      "zjq_img": "images/zjq_food_12.jpg",
+      "zjq_season": "四季"
+    }
+  ]
+}

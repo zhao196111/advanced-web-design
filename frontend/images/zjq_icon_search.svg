@@ -1,0 +1,9 @@
+<!--
+姓名：赵俊清 | 学号：24006270205 |
+时间：2026-12-10 | 大模型：Tencent Hunyuan Hy（均衡）
+文件名：images/zjq_icon_search.svg
+说明：三级项目源代码；命名使用 zjq_ 前缀，不使用 CDN、框架或 jQuery。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#E84C1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>
+</svg>
