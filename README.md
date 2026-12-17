@@ -11,7 +11,7 @@
 
 ## 项目概况
 
-本项目以下厨房首页为参考，使用原生 HTML5、CSS3、ES6+ JavaScript 实现 PC 端完整网站。按答辩意见完成**前后端代码物理分离**：
+本项目以下厨房官网首页为参考，使用原生 HTML5、CSS3、ES6+ JavaScript 实现 PC 端完整网站，按老师意见达到高还原度：顶部三色 Logo / 搜索框 / 导航 / 登录注册，左栏 13 个圆形分类图标与人群分类，中栏 2:1 大轮播与「新秀菜谱」「最近流行」，右栏 QQ/微博登录框、「流行搜索」1—10 榜与「流行菜单」，下方时令食材；配色对齐官网橙红 `#dd3f1f` + 白底细线。按答辩意见完成**前后端代码物理分离**：
 
 - **`frontend/`**：纯前端，PC 端 10 个页面 + 统一样式 + 页面脚本 + 本地图片 + 种子 JSON。采用路径 C：本地 JSON 数据 + fetch + localStorage 模拟接口与页面交互。
 - **`backend/`**：Node 零依赖后端服务 `zjq_server.js`、**PC 端后台管理中心** `admin.html`、`backend/data/` 下 5 张 JSON 数据表、接口自测页与后台专用样式/脚本。
@@ -127,13 +127,14 @@ xiachufang-mobile-website/
    - 仓库：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project>
    - 三级项目分支：`l3-24006270205-zhao-junqing`
    - 分支地址：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/l3-24006270205-zhao-junqing>
-   - 4 次以上规范提交：`docs` 初始化 → `feat` 页面 → `feat` 接口 → `feat` 一键启动 → `docs` 发布说明；未覆盖共享 `main` / `master`
+   - 8 次规范提交、6 个不同日期：`docs` 初始化 → `feat` 页面 → `feat` 接口 → `feat` 一键启动 → `docs` 发布说明 → `refactor` 前后端分离与 PC 端后台 → `feat` PC 端官网高还原 → `docs` 结构与发布说明同步；未覆盖共享 `main` / `master`
    - 同一分支与提交记录也同步到 GitHub 仓库 `zhao196111/advanced-web-design`（`github` remote）
 
 2. **项目发布（Netlify / GitHub Pages 均可，外网可访问）**
-   - 线上地址：<https://junqing-webdesign-2026.netlify.app/l3/>
-   - 纯静态部署：前端 16 个 mock 接口读取相对路径 `./data/*.json`，无 CDN、无外链，无需后端即可运行
-   - 本地运行仍可用 `一键启动.bat`（Node 后端 + 7 类真实 `/api/*` 接口）
+   - 线上地址（答辩表填写）：<https://junqing-webdesign-2026.netlify.app/l3/>
+   - 前端首页直连：<https://junqing-webdesign-2026.netlify.app/l3/frontend/index.html>；`/l3/` 为发布用镜像入口，通过 `<base href="frontend/">` 直接渲染同一套 PC 首页
+   - 纯静态部署：`frontend/` 内 10 个页面 + 16 个 mock 接口读取相对路径 `./data/*.json`，无 CDN、无外链，无需后端即可运行；发布目录完整保留 `frontend/` 与 `backend/` 分离结构
+   - 本地运行仍可用 `一键启动.bat`（Node 后端 + 7 类真实 `/api/*` 接口），后台网址 `/backend/admin.html?zjq_demo=1` 供演示视频使用
 
 ## 接口与记录
 
