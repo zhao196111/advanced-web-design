@@ -127,7 +127,7 @@ xiachufang-mobile-website/
    - 仓库：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project>
    - 三级项目分支：`l3-24006270205-zhao-junqing`
    - 分支地址：<https://gitee.com/neusoft_wangyao_jsj/webdesign004project/tree/l3-24006270205-zhao-junqing>
-   - 8 次规范提交、6 个不同日期：`docs` 初始化 → `feat` 页面 → `feat` 接口 → `feat` 一键启动 → `docs` 发布说明 → `refactor` 前后端分离与 PC 端后台 → `feat` PC 端官网高还原 → `docs` 结构与发布说明同步；未覆盖共享 `main` / `master`
+   - 9 次规范提交、4 个不同日期：`docs` 初始化 → `feat` 页面 → `feat` 接口 → `feat` 一键启动 → `docs` 发布说明 → `refactor` 前后端分离与 PC 端后台 → `feat` PC 端官网高还原 → `docs` 结构与发布说明同步 → `docs` 校正提交统计；未覆盖共享 `main` / `master`
    - 同一分支与提交记录也同步到 GitHub 仓库 `zhao196111/advanced-web-design`（`github` remote）
 
 2. **项目发布（Netlify / GitHub Pages 均可，外网可访问）**
